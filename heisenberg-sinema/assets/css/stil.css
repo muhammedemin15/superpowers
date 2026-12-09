@@ -1,0 +1,84 @@
+/* Heisenberg — sinematik sunum. Yazı tipleri: EB Garamond, Inter (SIL OFL, assets/fonts). */
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/eb-garamond-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: normal; font-display: swap; src: url(../fonts/eb-garamond-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-weight: 500; font-style: normal; font-display: swap; src: url(../fonts/eb-garamond-latin-ext-500-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-weight: 500; font-style: normal; font-display: swap; src: url(../fonts/eb-garamond-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: italic; font-display: swap; src: url(../fonts/eb-garamond-latin-ext-400-italic.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'EB Garamond'; font-weight: 400; font-style: italic; font-display: swap; src: url(../fonts/eb-garamond-latin-400-italic.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url(../fonts/inter-latin-ext-400-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 400; font-display: swap; src: url(../fonts/inter-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url(../fonts/inter-latin-ext-600-normal.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+2020, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter'; font-weight: 600; font-display: swap; src: url(../fonts/inter-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+FEFF, U+FFFD; }
+
+:root { --metin: #f2ece2; --vurgu: #d8b47a; --alt: env(safe-area-inset-bottom, 0px); }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #000; color: var(--metin); overflow: hidden; }
+body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: default; }
+#gl { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+
+#perde { position: fixed; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.62) 0%, rgba(0,0,0,.28) 26%, rgba(0,0,0,0) 48%),
+              linear-gradient(to right, rgba(0,0,0,.30) 0%, rgba(0,0,0,0) 45%); }
+
+#anlatim { position: fixed; left: clamp(20px, 6vw, 96px); bottom: calc(clamp(56px, 10vh, 120px) + var(--alt)); width: min(42rem, 86vw);
+  text-shadow: 0 1px 2px rgba(0,0,0,.55), 0 0 24px rgba(0,0,0,.35); pointer-events: none; }
+.ust { font: 600 11.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .24em; text-transform: uppercase; color: var(--vurgu); min-height: 1.2em; }
+#baslik { font: 500 clamp(2.1rem, 4.9vw, 4.3rem)/1.04 'EB Garamond', Georgia, serif; margin: .28em 0 0; letter-spacing: -.005em;
+  transition: font-size .9s cubic-bezier(.2,.7,.2,1), opacity .9s; text-wrap: balance; }
+#baslikKap.kucuk #baslik { font-size: clamp(1.05rem, 1.7vw, 1.45rem); opacity: .78; }
+#baslikKap.kucuk .ust { opacity: .75; }
+#satirlar { position: relative; }
+.satir { font: 400 clamp(1.16rem, 1.95vw, 1.7rem)/1.42 'EB Garamond', Georgia, serif; margin: .75em 0 0; max-width: 34em;
+  transition: opacity .6s ease, transform .7s ease; text-wrap: pretty; }
+.satir.gidiyor { position: absolute; top: 0; left: 0; right: 0; opacity: 0; transform: translateY(-.4em); }
+
+.k { display: inline-block; opacity: 0; filter: blur(7px); transform: translateY(.38em);
+  transition: opacity .75s ease, filter .95s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+.acik > .k { opacity: 1; filter: none; transform: none; }
+
+#ipucu { position: fixed; left: 50%; bottom: calc(26px + var(--alt)); transform: translateX(-50%); font: 400 12.5px/1 Inter, system-ui, sans-serif;
+  color: rgba(242,236,226,.62); letter-spacing: .04em; opacity: 0; transition: opacity 1s; pointer-events: none; white-space: nowrap; }
+#ipucu.acik { opacity: 1; animation: nabiz 3.2s ease-in-out 2.5s infinite; }
+@keyframes nabiz { 50% { opacity: .35; } }
+
+#son { margin-top: 1.6em; display: flex; gap: .8em; opacity: 0; transform: translateY(.5em); transition: opacity 1s 1.6s, transform 1s 1.6s; pointer-events: none; }
+#son.acik { opacity: 1; transform: none; pointer-events: auto; }
+#son button { font: 500 14px/1 Inter, system-ui, sans-serif; color: var(--metin); background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.32);
+  border-radius: 999px; padding: .85em 1.35em; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+#son button:hover, #son button:focus-visible { background: rgba(255,255,255,.16); outline: none; border-color: rgba(255,255,255,.6); }
+
+#cubuk { position: fixed; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,.08); pointer-events: none; }
+#cubuk i { display: block; height: 100%; background: linear-gradient(90deg, rgba(216,180,122,.5), rgba(216,180,122,.9)); transform-origin: 0 50%; transform: scaleX(0); transition: transform .8s ease; }
+
+#yukleme { position: fixed; left: 50%; top: 50%; width: min(220px, 50vw); height: 1px; transform: translate(-50%, -50%); background: rgba(255,255,255,.12); transition: opacity .8s; }
+#yukleme i { display: block; height: 100%; background: rgba(242,236,226,.75); transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s; }
+body.hazir #yukleme { opacity: 0; pointer-events: none; }
+
+#kaynaklar { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(3,4,6,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; pointer-events: none; transition: opacity .5s; z-index: 5; touch-action: pan-y; user-select: text; -webkit-user-select: text; }
+#kaynaklar.acik { opacity: 1; pointer-events: auto; }
+#kaynaklar .panel { position: relative; width: min(46rem, 92vw); max-height: 84vh; max-height: 84dvh; overflow: auto; padding: clamp(22px, 4vw, 44px);
+  background: rgba(14,14,16,.86); border: 1px solid rgba(255,255,255,.12); border-radius: 14px; overscroll-behavior: contain; }
+#kaynaklar h2 { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.1 'EB Garamond', Georgia, serif; margin: 0 0 .8em; }
+#kaynakListe { margin: 0; padding-left: 1.4em; font: 400 14px/1.55 Inter, system-ui, sans-serif; color: rgba(242,236,226,.88); }
+#kaynakListe li { margin: 0 0 .7em; overflow-wrap: anywhere; }
+#kaynakListe a { color: var(--vurgu); text-decoration: none; border-bottom: 1px solid rgba(216,180,122,.35); }
+#kaynakListe em { color: rgba(242,236,226,.55); font-style: normal; }
+#kaynakNot { font: italic 400 1.05rem/1.4 'EB Garamond', Georgia, serif; color: rgba(242,236,226,.7); margin: 1.4em 0 0; }
+#kaynakKapat { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; color: var(--metin); font: 300 28px/1 Inter, sans-serif; cursor: pointer; opacity: .7; }
+#kaynakKapat:hover, #kaynakKapat:focus-visible { opacity: 1; outline: none; }
+
+#debug { position: fixed; top: 8px; right: 10px; font: 12px/1 ui-monospace, monospace; color: #9f9; background: rgba(0,0,0,.5); padding: 4px 6px; z-index: 9; }
+
+body.metin-modu #perde { background: radial-gradient(ellipse at 30% 40%, #1a1712, #000 70%); }
+
+@media (max-aspect-ratio: 1/1) {
+  #anlatim { left: 6vw; width: 88vw; bottom: calc(clamp(48px, 9vh, 90px) + var(--alt)); }
+  #baslik { font-size: clamp(2rem, 9vw, 3.2rem); }
+  .satir { font-size: clamp(1.12rem, 4.6vw, 1.45rem); }
+  #perde { background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.35) 32%, rgba(0,0,0,0) 56%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k { filter: none; transform: none; transition: opacity .4s; }
+  #ipucu.acik { animation: none; }
+}

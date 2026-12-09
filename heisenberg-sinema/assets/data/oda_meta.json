@@ -1,0 +1,54 @@
+{
+ "birim": "metre, Blender koordinatı; three.js: (x, z, -y)",
+ "lightmap": {
+  "dosya": "oda_lightmap.png",
+  "lmax": 6.0,
+  "kodlama": "deger = (L/LMAX)^(1/2.2); three.js sRGB çözümüyle ~L/LMAX"
+ },
+ "alev": [
+  3.36,
+  3.66,
+  1.09
+ ],
+ "prizma": [
+  3.24,
+  3.36,
+  0.805
+ ],
+ "defter": {
+  "merkez": [
+   3.12,
+   3.02,
+   0.76
+  ],
+  "aci": -0.13962634015954636,
+  "sayfa": [
+   0.21,
+   0.29
+  ]
+ },
+ "tayf_duvar": {
+  "merkez": [
+   3.596,
+   3.18,
+   1.12
+  ],
+  "normal": [
+   -1,
+   0,
+   0
+  ]
+ },
+ "pencere": {
+  "x0": 2.05,
+  "x1": 3.05,
+  "z0": 0.92,
+  "z1": 2.22,
+  "y": 4.36
+ },
+ "oda": [
+  3.6,
+  4.2,
+  2.7
+ ]
+}

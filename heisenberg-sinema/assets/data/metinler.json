@@ -1,0 +1,184 @@
+{
+ "slides": [
+  {
+   "eb": "Bir belgesel sunum",
+   "ti": "Evrenin bazı şeyleri bilmemize izin vermediğini kanıtlayan adam",
+   "lines": [
+    "Werner Heisenberg · 1901–1976"
+   ],
+   "hint": "Dokun ya da → tuşuna bas"
+  },
+  {
+   "eb": "Würzburg · Münih",
+   "ti": "Notalar ve sayılar",
+   "lines": [
+    "1901’de Würzburg’da doğdu. Babası bir Yunanca profesörüydü; o ise piyano çalan, matematiğe tutkun bir çocuktu.",
+    "Münih’te fizik okudu. Kısa sürede Max Born’un ve Niels Bohr’un yanında çalışmaya başladı."
+   ]
+  },
+  {
+   "eb": "Haziran 1925",
+   "ti": "Helgoland",
+   "lines": [
+    "Saman nezlesinden kaçan 23 yaşındaki Heisenberg, Kuzey Denizi’ndeki küçük bir adaya sığındı.",
+    "Fikri basitti: Kimsenin görmediği elektron yörüngelerini unut, yalnızca atomdan çıkan ışığa bak.",
+    "Kendi anlatımına göre gün doğarken hesapları tuttu. Atomun yeni dili, kuantum mekaniği, doğuyordu."
+   ]
+  },
+  {
+   "eb": "Fikrin kalbi",
+   "ti": "Bakmak, dokunmaktır",
+   "lines": [
+    "Bir şeyi görmek için ona ışık çarptırmak zorundasın.",
+    "Karanlık bir odada bir bilardo topunu, başka bir top atarak bulmaya çalıştığını düşün: Yerini bulduğun an, onu yerinden oynatmış olursun."
+   ]
+  },
+  {
+   "eb": "1927",
+   "ti": "Belirsizlik ilkesi",
+   "lines": [
+    "Bir parçacığın hem yerini hem hızını aynı anda kesin olarak bilemeyiz.",
+    "Bir fotoğraf gibi: Hızlı çekimde araba nettir ama hızı belli değildir; uzun pozlamada hızı iz bırakır, yeri bulanıklaşır.",
+    "Bu, aletlerimizin kusuru değil; doğanın kuralı. Biz fark etmeyiz, çünkü etkisi yalnızca atomlar kadar küçük şeylerde büyür."
+   ]
+  },
+  {
+   "eb": "Kopenhag",
+   "ti": "Bohr: hoca, dost, rakip",
+   "lines": [
+    "Danimarkalı Niels Bohr’la Kopenhag’da yıllarca çalıştı. Birlikte kayak yaptılar, sertçe tartıştılar.",
+    "Vardıkları fikir şuydu: Işık ve madde, bir madeni paranın iki yüzü gibi bazen dalga, bazen parçacık yüzünü gösterir; ikisini aynı anda göremeyiz.",
+    "Bu bakışa “Kopenhag yorumu” dendi. Einstein buna hiç ikna olmadı."
+   ]
+  },
+  {
+   "eb": "Stockholm",
+   "ti": "1932 Nobel Fizik Ödülü",
+   "lines": [
+    "Gerekçe: kuantum mekaniğini yaratması.",
+    "Ödül 1933 sonbaharında açıklandığında henüz 31 yaşındaydı."
+   ]
+  },
+  {
+   "eb": "1933–1945",
+   "ti": "Karanlık yıllar",
+   "lines": [
+    "Naziler onu “beyaz Yahudi” diye karaladı. Yine de savaşta Almanya’nın nükleer araştırmalarının önde gelen ismi oldu.",
+    "Almanya bomba yapamadı. 1945’te bir kaya mahzeninde kurulan son reaktör bile kendi kendini sürdüren bir tepkimeye ulaşamadı.",
+    "Neden? Bilgi mi eksikti, kaynak mı, istek mi? Tarihçiler bugün de tartışıyor."
+   ]
+  },
+  {
+   "eb": "Eylül 1941",
+   "ti": "Kopenhag’da bir yürüyüş",
+   "lines": [
+    "İşgal altındaki Kopenhag’da Heisenberg, eski hocası Bohr’u ziyaret etti. Kısa bir yürüyüş, kırılan bir dostluk.",
+    "Heisenberg sonradan bombanın ahlakını konuşmak istediğini söyledi. Bohr’un hiç göndermediği, 2002’de açıklanan mektupları ise onu Almanya’nın zaferinden emin biri olarak anlatır.",
+    "Ne konuşulduğunu kesin olarak bilmiyoruz. Yıllar sonra yazılan anılar birbirini tutmuyor."
+   ]
+  },
+  {
+   "eb": "Ağustos 1945",
+   "ti": "Farm Hall",
+   "lines": [
+    "Savaşın son günlerinde yakalandı. Dokuz meslektaşıyla birlikte İngiltere’de bir malikânede tutuldu; konuşmaları gizlice kaydediliyordu.",
+    "6 Ağustos’ta radyodan Hiroşima haberini duydular. Heisenberg önce inanmadı."
+   ]
+  },
+  {
+   "eb": "Kuantum mekaniğinin mirası",
+   "ti": "Cebindeki kuantum",
+   "lines": [
+    "Lazer, ışık parçacıklarının kuantum kurallarıyla aynı adımda yürümesidir; tıpkı uygun adım ilerleyen bir bölük gibi.",
+    "Bilgisayar çipleri, elektronların malzeme içinde nasıl davrandığını anlatan kuantum fiziğiyle tasarlanır.",
+    "MR cihazı, vücudumuzdaki atom çekirdeklerinin minik mıknatıslar gibi davranmasından yararlanır. Bu da bir kuantum özelliğidir."
+   ]
+  },
+  {
+   "eb": "1 Şubat 1976 · Münih",
+   "ti": "Werner Heisenberg 74 yaşında öldü.",
+   "lines": [
+    "Bazen en büyük keşif, neyi asla bilemeyeceğimizi öğrenmektir."
+   ],
+   "close": true
+  }
+ ],
+ "sources": [
+  {
+   "title": "Nobel Prize Outreach – Werner Heisenberg, Biographical",
+   "url": "https://www.nobelprize.org/prizes/physics/1932/heisenberg/biographical/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Nobel Prize Outreach – Werner Heisenberg, Facts",
+   "url": "https://www.nobelprize.org/prizes/physics/1932/heisenberg/facts/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Encyclopaedia Britannica – Werner Heisenberg",
+   "url": "https://www.britannica.com/biography/Werner-Heisenberg",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Stanford Encyclopedia of Philosophy – The Uncertainty Principle",
+   "url": "https://plato.stanford.edu/entries/qt-uncertainty/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "AIP – Heisenberg sergisi, Brief Chronology",
+   "url": "https://history.aip.org/exhibits/heisenberg/brief-chronology.html",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "AIP – What happened on Helgoland 100 years ago (2025)",
+   "url": "https://www.aip.org/history/what-happened-on-helgoland",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Physics World – Return to Helgoland (2025)",
+   "url": "https://physicsworld.com/a/return-to-helgoland-celebrating-100-years-of-quantum-mechanics/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Niels Bohr Archive – 1941 Bohr–Heisenberg belgeleri",
+   "url": "https://nbarchive.ku.dk/collections/bohr-heisenberg/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Physics World – New letters expose war-time secrets (2002)",
+   "url": "https://physicsworld.com/a/new-letters-expose-war-time-secrets/",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "arXiv:physics/0503235 – Werner Heisenberg (1901–1976)",
+   "url": "https://arxiv.org/abs/physics/0503235",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "AIP – Fission Research",
+   "url": "https://history.aip.org/exhibits/heisenberg/fission-research.html",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "Physics Today – Haigerloch cave survived the war",
+   "url": "https://physicstoday.aip.org/letters/haigerloch-cave-survived-the-war-1760119213642",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "German History in Documents and Images – Farm Hall kayıtları",
+   "url": "https://germanhistorydocs.org/en/nazi-germany-1933-1945/ghdi:document-2320",
+   "access": "7 Aralık 2026"
+  },
+  {
+   "title": "AIP – Reviving German Science",
+   "url": "https://history.aip.org/exhibits/heisenberg/german-science.html",
+   "access": "7 Aralık 2026"
+  }
+ ],
+ "sourcesHeading": "Kaynaklar",
+ "sourcesNote": "Sahneler temsili, sanatsal canlandırmalardır.",
+ "closeButtons": [
+  "Baştan izle",
+  "Kaynaklar"
+ ]
+}
