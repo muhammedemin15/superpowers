@@ -53,6 +53,7 @@ body { touch-action: none; user-select: none; -webkit-user-select: none; -webkit
 #yukleme { position: fixed; left: 50%; top: 50%; width: min(220px, 50vw); height: 1px; transform: translate(-50%, -50%); background: rgba(255,255,255,.12); transition: opacity .8s; }
 #yukleme i { display: block; height: 100%; background: rgba(242,236,226,.75); transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s; }
 body.hazir #yukleme { opacity: 0; pointer-events: none; }
+body.hazir.yukleniyor #yukleme { opacity: 1; }
 
 #kaynaklar { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(3,4,6,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   opacity: 0; pointer-events: none; transition: opacity .5s; z-index: 5; touch-action: pan-y; user-select: text; -webkit-user-select: text; }
@@ -72,7 +73,23 @@ body.hazir #yukleme { opacity: 0; pointer-events: none; }
 
 body.metin-modu #perde { background: radial-gradient(ellipse at 30% 40%, #1a1712, #000 70%); }
 
+/* ileri / geri düğmeleri ve bölüm noktaları */
+#gezinti { position: fixed; right: clamp(14px, 3vw, 40px); bottom: calc(clamp(18px, 4vh, 40px) + var(--alt)); display: flex; gap: 10px; z-index: 5; }
+#gezinti button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(10,10,12,.35); color: var(--metin);
+  font: 400 26px/1 'EB Garamond', Georgia, serif; cursor: pointer; padding: 0 0 3px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: .55; transition: opacity .3s, background .3s, border-color .3s; }
+#gezinti button:hover, #gezinti button:focus-visible { opacity: 1; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.6); outline: none; }
+#gezinti button:disabled { opacity: .15; cursor: default; }
+#noktalar { position: fixed; right: clamp(12px, 2.2vw, 30px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; z-index: 5; }
+#noktalar button { width: 22px; height: 22px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+#noktalar button::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.35); transition: background .3s, transform .3s; }
+#noktalar button:hover::before, #noktalar button:focus-visible::before { background: rgba(255,255,255,.8); }
+#noktalar button[aria-current="true"]::before { background: var(--vurgu); transform: scale(1.5); }
+#noktalar button:focus-visible { outline: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+
 @media (max-aspect-ratio: 1/1) {
+  #noktalar { display: none; }
+  #gezinti button { width: 40px; height: 40px; }
   #anlatim { left: 6vw; width: 88vw; bottom: calc(clamp(48px, 9vh, 90px) + var(--alt)); }
   #baslik { font-size: clamp(2rem, 9vw, 3.2rem); }
   .satir { font-size: clamp(1.12rem, 4.6vw, 1.45rem); }

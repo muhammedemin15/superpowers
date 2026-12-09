@@ -51,6 +51,7 @@ export class GeciciBolum {
   }
   adim() {}
   cikis() {}
+  sahipMi(s) { return s === this.sahne; }
   guncelle(dt) {
     const M = this.motor, k = M.kamera; this.t += dt;
     k.position.set(Math.sin(this.t * 0.05) * 0.6, 1.4 + Math.sin(this.t * 0.07) * 0.1, 3.5 - Math.min(this.t * 0.03, 1));

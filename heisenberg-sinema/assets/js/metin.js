@@ -44,6 +44,8 @@ export class Anlatim {
     this.el.ipucu.classList.toggle('acik', k.b === 0 && k.a === 0);
     this.el.son.classList.toggle('acik', !!s.close && k.a === s.lines.length);
     this.el.cubuk.style.transform = `scaleX(${(this.i + 1) / this.adimlar.length})`;
+    $('#geriBtn').disabled = this.i === 0; $('#ileriBtn').disabled = this.i === this.adimlar.length - 1;
+    document.querySelectorAll('#noktalar button').forEach((b, j) => b.setAttribute('aria-current', String(j === k.b)));
     history.replaceState(null, '', `#s${k.b + 1}`);
     this.degisti(k, onceki, yon);
   }
@@ -94,9 +96,18 @@ export class Anlatim {
 
   girdiKur() {
     const panelAcik = () => this.el.kaynak.classList.contains('acik');
+    // görünür ileri / geri düğmeleri ve bölüm noktaları
+    $('#geriBtn').addEventListener('click', (e) => { e.stopPropagation(); this.geri(); });
+    $('#ileriBtn').addEventListener('click', (e) => { e.stopPropagation(); this.ileri(); });
+    const nk = $('#noktalar');
+    this.v.slides.forEach((s, b) => {
+      const d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', `${b + 1}. bölüm: ${s.ti}`); d.title = s.ti;
+      d.addEventListener('click', (e) => { e.stopPropagation(); this.bolumeGit(b); }); nk.appendChild(d);
+    });
     addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { this.kaynakPanel(false); return; }
       if (panelAcik() || e.altKey || e.ctrlKey || e.metaKey) return;
+      if ([' ', 'Enter'].includes(e.key) && e.target.closest?.('button')) return;   // odaktaki düğme kendi tıklamasını yapar
       if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); this.ileri(); }
       else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); this.geri(); }
       else if (e.key === 'Home') this.git(0, -1);
@@ -104,8 +115,12 @@ export class Anlatim {
     });
     // tekerlek / dokunmatik yüzey kaydırması: biriktir, eşik ve bekleme
     let birikim = 0, kilit = 0;
+    const panel = this.el.kaynak.querySelector('.panel');
     addEventListener('wheel', (e) => {
-      if (panelAcik()) return;
+      if (panelAcik()) {                                  // panel açıkken arka plandaki tekerlek de listeyi kaydırır
+        if (!panel.contains(e.target)) { e.preventDefault(); panel.scrollTop += e.deltaY; }
+        return;
+      }
       e.preventDefault();
       const now = performance.now();
       if (now < kilit) return;
@@ -114,7 +129,7 @@ export class Anlatim {
     }, { passive: false });
     // dokunma: kısa dokunuş = ileri; kaydırma sola/yukarı = ileri, sağa/aşağı = geri
     let p0 = null;
-    addEventListener('pointerdown', (e) => { if (e.target.closest('button,a,#kaynaklar')) return; p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
+    addEventListener('pointerdown', (e) => { if (e.target.closest('button,a,#kaynaklar,nav')) return; p0 = { x: e.clientX, y: e.clientY, t: performance.now() }; });
     addEventListener('pointerup', (e) => {
       if (!p0 || panelAcik()) { p0 = null; return; }
       const dx = e.clientX - p0.x, dy = e.clientY - p0.y, d = Math.hypot(dx, dy); p0 = null;

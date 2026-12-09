@@ -195,6 +195,7 @@ const BASIT_VS = /* glsl */`varying vec2 vUv; void main() { vUv = uv; gl_Positio
 export class HelgolandBolumu {
   constructor(motor) {
     this.motor = motor;
+    this.cikisGecisi = { renk: 0xfff3dc, sure: 1.2, ac: 1.6 };   // şafaktan beyaza açılma
     this.ada = new THREE.Scene();
     this.oda = new THREE.Scene();
     this.zaman = 0;
@@ -581,6 +582,7 @@ export class HelgolandBolumu {
   }
 
   cikis() { this.token++; }
+  sahipMi(s) { return s === this.ada || s === this.oda; }
 
   guncelle(dt, ani = false) {
     if (!this.cekim) return;
@@ -601,12 +603,12 @@ export class HelgolandBolumu {
       fov = lerp(33, 30, p); odak = W; aralik = 400; bokeh = 2;
     } else if (c.ad === 'B') {
       this.yolB.al(asimptot(c.t, 11), k, h);
-      const raf = sstep(7.6, 10.2, c.t);
+      const raf = sstep(9.4, 12.0, c.t);            // yörüngeler önce net görünür, sonra silinir; tayf ardından gelir
       h.lerp(this.tayfMerkez.clone().add(V3(0, -0.08, 0)), raf * 0.55);
       odak = this.defter.clone().lerp(this.tayfMerkez, raf);
       fov = 36; aralik = 0.3; bokeh = 3.2;
-      this.yorungeMat.opacity = 1 - sstep(4.6, 7.6, c.t);
-      this.tayfU.uGuc.value = sstep(6.6, 9.2, c.t);
+      this.yorungeMat.opacity = 1 - sstep(6.2, 9.0, c.t);
+      this.tayfU.uGuc.value = sstep(8.2, 10.8, c.t);
       M.pozlama = 1.0;
       // alev titremesi
       const tit = 1 + 0.035 * Math.sin(this.zaman * 11.3) * Math.sin(this.zaman * 7.1) + 0.02 * Math.sin(this.zaman * 23.0);

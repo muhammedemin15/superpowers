@@ -7,9 +7,15 @@ DOKULAR = {  # id: çözünürlük
     'plastered_wall': '1k', 'clay_roof_tiles': '1k',
     'old_wood_floor': '2k', 'white_plaster_rough_01': '2k', 'wood_table_worn': '2k',
     'dark_wood': '1k', 'book_pattern': '1k',
+    # bölüm 1–12 setleri
+    'herringbone_parquet': '1k', 'red_brick': '1k', 'cobblestone_floor_04': '2k', 'snow_02': '2k',
+    'rock_wall_08': '2k', 'brushed_concrete': '1k', 'velour_velvet': '1k', 'brown_leather': '1k',
+    'painted_plaster_wall': '1k', 'forest_leaves_02': '2k', 'black_walnut_veneer_01': '1k',
+    'long_white_tiles': '1k', 'marble_01': '1k', 'metal_plate': '1k', 'decrepit_wallpaper': '1k',
 }
 HARITALAR = {'Diffuse': 'diff', 'nor_gl': 'nor', 'Rough': 'rough', 'AO': 'ao'}
-HDRI = {'qwantani_dusk_2_puresky': '4k', 'belfast_sunset_puresky': '4k'}
+HDRI = {'qwantani_dusk_2_puresky': '4k', 'belfast_sunset_puresky': '4k',
+        'snow_field_2_puresky': '2k', 'qwantani_night_puresky': '2k', 'kloofendal_overcast_puresky': '2k'}
 
 def al(url, hedef):
     if os.path.exists(hedef): return
