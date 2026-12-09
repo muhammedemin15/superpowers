@@ -1,0 +1,42 @@
+{
+ "birim": "metre, Blender; three.js: (x, z, -y)",
+ "lightmap": {
+  "gece": {
+   "dosya": "farmhall_lm_gece.png",
+   "lmax": 6.0,
+   "ort": 0.0235
+  }
+ },
+ "nokta": {
+  "koltuk_kol": [
+   3.65,
+   2.67,
+   0.71
+  ],
+  "kablo": [
+   5.988,
+   1.65,
+   1.7
+  ],
+  "radyo": [
+   4.65,
+   3.48,
+   0.77
+  ],
+  "fincan": [
+   4.4,
+   3.45,
+   0.72
+  ],
+  "lamba": [
+   5.4,
+   4.6,
+   1.6
+  ]
+ },
+ "oda": [
+  6.0,
+  5.2,
+  3.4
+ ]
+}

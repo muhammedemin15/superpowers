@@ -1,0 +1,36 @@
+{
+ "birim": "metre, Blender; three.js: (x, z, -y)",
+ "lightmap": {
+  "isik": {
+   "dosya": "mahzen_lm_isik.png",
+   "lmax": 6.0,
+   "ort": 0.1015
+  }
+ },
+ "nokta": {
+  "kazan": [
+   0.0,
+   1.0,
+   0.86
+  ],
+  "kapak": [
+   0.0,
+   1.0,
+   3.2
+  ]
+ },
+ "kazan": {
+  "merkez": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "r": 1.25,
+  "ust": 0.86
+ },
+ "kapak": [
+  0.0,
+  1.0,
+  3.2
+ ]
+}

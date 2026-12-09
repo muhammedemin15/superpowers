@@ -1,0 +1,38 @@
+{
+ "birim": "metre, Blender; three.js: (x, z, -y)",
+ "lightmap": {
+  "gun": {
+   "dosya": "enstitu_lm_gun.png",
+   "lmax": 8.0,
+   "ort": 0.4625
+  }
+ },
+ "nokta": {
+  "para": [
+   2.75,
+   2.78,
+   0.76
+  ],
+  "sandalye": [
+   2.5,
+   2.0,
+   0.7
+  ],
+  "pencere": [
+   2.5,
+   5.07,
+   1.8
+  ]
+ },
+ "oda": [
+  5.4,
+  5.0,
+  3.3
+ ],
+ "pencere": [
+  1.4,
+  3.6,
+  0.85,
+  2.75
+ ]
+}

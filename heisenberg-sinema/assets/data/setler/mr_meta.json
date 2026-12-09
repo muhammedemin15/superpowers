@@ -1,0 +1,26 @@
+{
+ "birim": "metre, Blender; three.js: (x, z, -y)",
+ "lightmap": {
+  "isik": {
+   "dosya": "mr_lm_isik.png",
+   "lmax": 8.0,
+   "ort": 0.7615
+  }
+ },
+ "nokta": {
+  "halka": [
+   3.25,
+   4.3,
+   1.15
+  ]
+ },
+ "halka": {
+  "merkez": [
+   3.25,
+   4.3,
+   1.15
+  ],
+  "ic": 0.36,
+  "boy": 1.9
+ }
+}
