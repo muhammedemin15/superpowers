@@ -443,9 +443,9 @@ export class HelgolandBolumu {
     const S = this.S, b = this.bakis, r = this.sag;
     const yer = (v) => { const h = this.zeminH(v.x, -v.z); return h === null ? S.y : h; };
     const k0 = S.clone().addScaledVector(b, -3.6).addScaledVector(r, -0.95); k0.y = yer(k0) + 1.05;
-    const k1 = S.clone().addScaledVector(b, -5.0).addScaledVector(r, -1.25); k1.y = yer(k1) + 2.3;
-    const k2 = S.clone().addScaledVector(b, -7.4).addScaledVector(r, -1.6); k2.y = yer(k2) + 4.6;
-    const h0 = S.clone().addScaledVector(b, 60).add(V3(0, 2.6, 0)), h1 = S.clone().addScaledVector(b, 60).add(V3(0, 0.8, 0)), h2 = S.clone().addScaledVector(b, 60).add(V3(0, -1.8, 0));
+    const k1 = S.clone().addScaledVector(b, -4.8).addScaledVector(r, -1.2); k1.y = yer(k1) + 1.8;
+    const k2 = S.clone().addScaledVector(b, -6.2).addScaledVector(r, -1.45); k2.y = yer(k2) + 2.6;
+    const h0 = S.clone().addScaledVector(b, 60).add(V3(0, 2.6, 0)), h1 = S.clone().addScaledVector(b, 60).add(V3(0, 0.8, 0)), h2 = S.clone().addScaledVector(b, 60).add(V3(0, -0.6, 0));
     this.yolC = new KameraYolu([k0, k1, k2], [h0, h1, h2]);
   }
 
@@ -614,6 +614,8 @@ export class HelgolandBolumu {
       this.alev.scale.set(0.028 * tit, 0.06 * (2 - tit), 1);
     } else if (c.ad === 'C') {
       this.yolC.al(asimptot(c.t, 15), k, h);
+      // dikey ekran: figürü ortaya ve metnin üstüne al
+      if (kam.aspect < 1) { const d = 1 - kam.aspect; k.addScaledVector(this.sag, 0.75 * d); h.addScaledVector(this.sag, 0.75 * d); h.y -= 24 * d; }
       odak = this.S.clone().add(V3(0, 1.4, 0)); fov = 38; aralik = 6; bokeh = 1.3;
       M.pozlama = lerp(0.5, 0.82, sstep(0, 8, c.t));
     }

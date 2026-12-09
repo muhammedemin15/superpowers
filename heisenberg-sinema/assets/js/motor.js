@@ -28,7 +28,7 @@ export class Motor {
     const r = this.renderer = new THREE.WebGLRenderer({ canvas: tuval, powerPreference: 'high-performance', antialias: false, stencil: false, depth: false });
     r.toneMapping = THREE.NoToneMapping;
     r.outputColorSpace = THREE.SRGBColorSpace;
-    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = true;
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = true;
 
     this.kamera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.5, 30000);
     this.bosSahne = new THREE.Scene();
