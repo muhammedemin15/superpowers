@@ -13,6 +13,8 @@ export const asimptot = (t, tau) => 1 - Math.exp(-t / tau);
 export const lerp = (a, b, t) => a + (b - a) * t;
 export const damp = (a, b, hiz, dt) => lerp(a, b, 1 - Math.exp(-hiz * dt));
 
+// Tek dosya sürümünde (dist/) varlıklar sayfaya gömülüdür: yollar blob adreslerine çevrilir.
+if (globalThis.__varlik) THREE.DefaultLoadingManager.setURLModifier((u) => globalThis.__varlik[u] ?? u);
 const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const dokuY = new THREE.TextureLoader();
 export const ilerleme = { toplam: 0, biten: 0, dinle: null };

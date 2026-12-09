@@ -1,0 +1,54 @@
+// Sunumu tek, kendi kendine yeten bir HTML dosyasına paketler: dist/heisenberg.html
+// Kod esbuild ile birleştirilir; modeller, dokular, veriler ve yazı tipleri base64 olarak gömülür.
+// Çift tıklayarak (file://) açılabilir; sunucu gerekmez.
+import { build } from 'esbuild';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const KOK = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const A = (p) => path.join(KOK, p);
+const V = A('assets/vendor');
+
+// 1) JS paketi
+const sonuc = await build({
+  entryPoints: [A('assets/js/main.js')], bundle: true, format: 'esm', write: false, minify: true,
+  target: 'es2022', legalComments: 'eof',
+  alias: { three: path.join(V, 'three/three.module.js'), postprocessing: path.join(V, 'postprocessing/postprocessing.js') },
+  plugins: [{ name: 'eklentiler', setup(b) { b.onResolve({ filter: /^three\/addons\// }, (a) => ({ path: path.join(V, 'three/addons', a.path.slice('three/addons/'.length)) })); } }],
+});
+const js = sonuc.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
+
+// 2) CSS: yazı tipleri data adresine
+let css = fs.readFileSync(A('assets/css/stil.css'), 'utf8').replace(/url\(\.\.\/fonts\/([^)]+)\)/g, (_, f) => `url(data:font/woff2;base64,${fs.readFileSync(A('assets/fonts/' + f)).toString('base64')})`);
+
+// 3) Varlıklar
+const tur = { '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.json': 'application/json', '.bin': 'application/octet-stream' };
+const varlik = {};
+for (const d of ['models', 'tex', 'data']) for (const f of fs.readdirSync(A('assets/' + d))) {
+  const yol = `assets/${d}/${f}`; varlik[yol] = [tur[path.extname(f)] || 'application/octet-stream', fs.readFileSync(A(yol)).toString('base64')];
+}
+const on = `<script>
+(() => {
+  const ham = JSON.parse(document.getElementById('varlik-veri').textContent), m = {};
+  for (const [y, [t, b]] of Object.entries(ham)) {
+    const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    m[y] = URL.createObjectURL(new Blob([u], { type: t }));
+  }
+  globalThis.__varlik = m;
+  // pilot: adres çubuğunda bölüm yoksa doğrudan Helgoland'dan (3. bölüm) başla
+  if (!location.hash) history.replaceState(null, '', '#s3');
+  const f = globalThis.fetch.bind(globalThis);
+  globalThis.fetch = (u, o) => f(typeof u === 'string' && m[u] ? m[u] : u, o);
+})();
+</script>`;
+
+// 4) HTML
+let html = fs.readFileSync(A('index.html'), 'utf8')
+  .replace(/<link rel="preload"[^>]*>\n?/, '')
+  .replace(/<link rel="stylesheet" href="assets\/css\/stil.css">/, () => `<style>${css}</style>`)
+  .replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, '')
+  .replace(/<script type="module" src="assets\/js\/main.js"><\/script>/, () =>
+    `<script type="application/json" id="varlik-veri">${JSON.stringify(varlik)}</script>\n${on}\n<script type="module">${js}</script>`);
+fs.mkdirSync(A('dist'), { recursive: true });
+fs.writeFileSync(A('dist/heisenberg.html'), html);
+console.log('dist/heisenberg.html', (html.length / 1048576).toFixed(1), 'MB');
