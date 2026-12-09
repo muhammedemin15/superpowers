@@ -537,7 +537,7 @@ export class HelgolandBolumu {
   /** Bölüme gir. yon: +1 ileri, -1 geri */
   async giris(adim, yon) { this.cekimSec(adim, yon, true); }
 
-  adim(k, yon) { this.cekimSec(k, yon, false); }
+  adim(k, yon) { if (this.hazir) this.cekimSec(k, yon, false); }   // yüklenirken atılan adım: giriş güncel adımı kullanır
 
   async cekimSec(k, yon, ilk) {
     const t = ++this.token;

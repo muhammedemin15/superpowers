@@ -25,7 +25,7 @@ export class Bolum10 extends Bolum {
     for (const n of ['Tabak', 'Fincan', 'Cay', 'KagitSerit', 'Kablo', 'RadyoKadran']) F.nes[n]?.traverse((m) => { if (m.isMesh) { m.material.envMap = env; m.material.envMapIntensity = 1; } });
     this.kadran = F.nes.RadyoKadran; this.kadranM = null; this.kadran?.traverse((m) => { if (m.isMesh) this.kadranM = m.material; });
     if (this.kadranM) { this.kadranM.emissive = new THREE.Color(1, 0.5, 0.15); this.kadranM.emissiveIntensity = 0; }
-    this.radyoParilti = parilti(F.nokta('radyo').add(V3(0, 0, 0.02)), { renk: [1, 0.55, 0.2], boy: 0.22, guc: 0.7 }); gi.add(this.radyoParilti);
+    this.radyoParilti = parilti(F.nokta('radyo').add(V3(0, 0, 0.02)), { renk: [1, 0.55, 0.2], boy: 0.13, guc: 0.7 }); gi.add(this.radyoParilti);
     this.radyoIsik = new THREE.PointLight(0xff9040, 0, 2.5, 2); this.radyoIsik.position.copy(F.nokta('radyo')).add(V3(0, 0.05, 0.25)); gi.add(this.radyoIsik);
     gi.add(parilti(F.nokta('lamba'), { renk: [1, 0.66, 0.36], boy: 0.9, guc: 0.5 }));
     gi.add(toz({ merkez: F.nokta('radyo').add(V3(-0.4, 0.5, 0.3)), boyut: [2, 1.2, 1.6], sayi: 700, renk: [1, 0.7, 0.4], parlak: 0.3, kaynak: F.nokta('lamba') }));
@@ -37,6 +37,10 @@ export class Bolum10 extends Bolum {
       F.kok.updateMatrixWorld(true); piv.updateMatrixWorld(true); piv.attach(F.nes.KagitSerit); this.serit = piv;
     }
     const kablo = F.nokta('kablo');
+    // A2: duvar boyunca sıyıran sıcak ışık; kalkık şerit ve kablo gölge düşürsün
+    this.siyiran = new THREE.SpotLight(0xffa860, 0, 4, 0.5, 0.6, 1.6);
+    this.siyiran.position.copy(kablo).add(V3(-0.22, 0.55, -1.4)); this.siyiran.target.position.copy(kablo).add(V3(0, -0.15, 0.2));
+    gi.add(this.siyiran, this.siyiran.target);
 
     this.cekimler.A = {
       setler: ['malikane'], gruplar: ['dis'], yakin: 0.2, uzak: 200, fov: 38, aralik: 10, bokeh: 1.4, tau: 14, sal: 0.01, ilkAdim: 0,
@@ -53,21 +57,24 @@ export class Bolum10 extends Bolum {
       basla() { M.isik('gece'); this._icGecti = false; },
       her: (c) => {
         // ikinci adım: pencereye yaklaşınca içeriye eşleşen geçiş
-        if (c.adim >= 1 && !this._icGecti && c.t - (c.adimT ?? 0) > 4.2) { this._icGecti = true; this.otomatik({ cekim: 'A2', renk: 0xffb070, sure: 0.45, ac: 0.9 }); }
+        if (c.adim >= 1 && !this._icGecti && c.t - (c.adimT ?? 0) > 4.2) { this._icGecti = true; this.otomatik({ cekim: 'A2', renk: 0x3a1c0a, sure: 0.45, ac: 0.9 }); }
       },
     };
     this.cekimler.A2 = {
       setler: ['farmhall'], gruplar: ['ic'], yakin: 0.01, uzak: 30, fov: 36, aralik: 0.25, bokeh: 3, tau: 7, sal: 0.002,
-      yol: new KameraYolu([kablo.clone().add(V3(-0.75, 0.1, 1.2)), kablo.clone().add(V3(-0.55, 0.05, 0.55)), kablo.clone().add(V3(-0.32, 0, 0.12))],
-        [kablo.clone().add(V3(0, 0.2, 0.8)), kablo.clone().add(V3(0, 0.05, 0.25)), kablo.clone()]),
+      yol: new KameraYolu([kablo.clone().add(V3(-1.1, 0.15, 1.3)), kablo.clone().add(V3(-0.85, 0.08, 0.75)), kablo.clone().add(V3(-0.62, 0.02, 0.38))],
+        [kablo.clone().add(V3(0, 0.2, 0.7)), kablo.clone().add(V3(0, 0.05, 0.25)), kablo.clone().add(V3(0, -0.05, 0.05))]),
       odak: () => kablo,
       mood: {
         sis: { renk: [0.02, 0.014, 0.01], sac: [0.5, 0.32, 0.16], yon: B([0, 0, -1]), yog: 0.04, max: 20, us: 4 },
         grade: { lift: [0.008, 0.006, 0.004], gain: [1.06, 0.98, 0.88], doyma: 0.88, kontrast: 1.08, vinyet: 0.62, gren: 0.05 },
         bloom: { guc: 0.8, esik: 0.85 }, poz: 2.0,
       },
-      basla() { F.isik('gece', 'gece', 0, 2.2); this.kadranYak(0.3); },
-      her: (c) => { if (this.serit) this.serit.rotation.y = 0.55 * sstep(0.5, 3.5, c.t); },
+      basla() { F.isik('gece', 'gece', 0, 2.2); this.kadranYak(0.3); this.siyiran.intensity = 0; },
+      her: (c) => {
+        if (this.serit) this.serit.rotation.y = 0.55 * sstep(0.5, 3.5, c.t);
+        this.siyiran.intensity = 6 * sstep(0, 1.2, c.t) * (0.92 + 0.08 * Math.sin(this.zaman * 9) * Math.sin(this.zaman * 3.1));
+      },
     };
     const radyo = F.nokta('radyo'), kol = F.nokta('koltuk_kol');
     this.cekimler.B = {
@@ -83,7 +90,7 @@ export class Bolum10 extends Bolum {
         grade: { lift: [0.006, 0.004, 0.002], gain: [1.1, 0.96, 0.8], doyma: 0.95, kontrast: 1.1, vinyet: 0.68, gren: 0.055 },
         bloom: { guc: 1.0, esik: 0.75 }, poz: 1.2,
       },
-      basla() { F.isik('gece', 'gece', 0, 0.55); this._son = 0; if (this.serit) this.serit.rotation.y = 0.55; },
+      basla() { F.isik('gece', 'gece', 0, 0.55); this._son = 0; this.siyiran.intensity = 0; if (this.serit) this.serit.rotation.y = 0.55; },
       her: (c, dt) => {
         let parlak = 0.75 + 0.25 * Math.sin(this.zaman * 7) * Math.sin(this.zaman * 2.3);
         if (this._son > 0) { this._son = Math.min(1, this._son + dt / 1.2); parlak *= 1 - this._son; }

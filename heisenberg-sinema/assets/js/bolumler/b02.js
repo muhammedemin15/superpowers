@@ -38,9 +38,9 @@ export class Bolum02 extends Bolum {
       mood: {
         sis: { renk: [0.1, 0.075, 0.05], sac: [0.9, 0.62, 0.32], yon: gy.clone().negate(), yog: 0.05, max: 30, us: 6 },
         grade: { lift: [0.012, 0.009, 0.006], gain: [1.08, 1.0, 0.86], doyma: 1.02, kontrast: 1.06, vinyet: 0.45 },
-        bloom: { guc: 0.9, esik: 0.9 }, poz: 1.6,
+        bloom: { guc: 0.9, esik: 0.9 }, poz: 1.9,
       },
-      basla() { S.isik('gun'); },
+      basla() { S.isik('gun', 'gun', 0, 1.9); },
     };
     this.cekimler.B = {
       setler: ['amfi'], gruplar: ['amfi'], yakin: 0.05, uzak: 80, fov: 40, aralik: 2.5, bokeh: 2.2, tau: 11, sal: 0.006,
@@ -50,9 +50,9 @@ export class Bolum02 extends Bolum {
       mood: {
         sis: { renk: [0.03, 0.035, 0.04], sac: [0.3, 0.33, 0.38], yon: ay.clone().negate(), yog: 0.012, max: 60, us: 6 },
         grade: { lift: [0.01, 0.011, 0.014], gain: [0.94, 0.99, 1.08], doyma: 0.82, kontrast: 1.07, vinyet: 0.5 },
-        bloom: { guc: 0.6, esik: 0.95 }, poz: 1.15,
+        bloom: { guc: 0.6, esik: 0.95 }, poz: 1.4,
       },
-      basla() { A.isik('gun'); },
+      basla() { A.isik('gun', 'gun', 0, 1.5); },
     };
     this.adimCekim = ['A', 'A', 'B'];
     this.cekimler.A.ilkAdim = 0;

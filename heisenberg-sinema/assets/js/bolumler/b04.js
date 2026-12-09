@@ -66,7 +66,7 @@ export class Bolum04 extends Bolum {
         grade: { lift: [0.002, 0.002, 0.003], gain: [1.0, 0.98, 0.95], doyma: 0.85, kontrast: 1.12, vinyet: 0.7, gren: 0.06 },
         bloom: { guc: 0.8, esik: 0.85 }, poz: 1.0,
       },
-      basla(c) { S.isik('lamba', 'lamba', 0, 0.012); this.sarsT = -1; c.aramaT = c.adim >= 1 ? 99 : 0; },
+      basla(c) { S.isik('lamba', 'lamba', 0, 0.03); this.sarsT = -1; c.aramaT = c.adim >= 1 ? 99 : 0; },
       her: (c) => this.fenerGuncelle(c),
     };
     this.cekimler.B = {
@@ -83,7 +83,7 @@ export class Bolum04 extends Bolum {
         grade: { lift: [0.004, 0.006, 0.004], gain: [1.04, 1.0, 0.9], doyma: 0.95, kontrast: 1.1, vinyet: 0.62, gren: 0.05 },
         bloom: { guc: 0.9, esik: 0.85 }, poz: 1.0,
       },
-      basla(c) { this.lambaX = c.yon < 0 ? 1 : 0; this.simT = c.yon < 0 ? 4 : -0.8; S.isik('lamba', 'lamba', 0, 0.012); },
+      basla(c) { this.lambaX = c.yon < 0 ? 1 : 0; this.simT = c.yon < 0 ? 4 : -0.8; S.isik('lamba', 'lamba', 0, 0.03); },
       her: (c, dt) => this.bilardoGuncelle(c, dt),
     };
     this.adimCekim = ['A', 'A', 'B'];
@@ -114,7 +114,7 @@ export class Bolum04 extends Bolum {
   bilardoGuncelle(c, dt) {
     const S = this.S.bilardo;
     this.lambaX = Math.min(1, this.lambaX + dt / 0.6);
-    S.isik('lamba', 'lamba', 0, 0.012 + 0.988 * this.lambaX * this.lambaX);
+    S.isik('lamba', 'lamba', 0, 0.03 + 0.97 * this.lambaX * this.lambaX);
     // zaman eğrisi: çarpışma çevresinde ağır çekim
     const tc = (this.hx - 2 * R - this.bx0) / this.v0;             // çarpışma anı (sim)
     const yak = Math.abs(this.simT - tc);
